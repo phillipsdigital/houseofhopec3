@@ -21,7 +21,7 @@ export const site = {
 
   mailing: {
     payableTo: 'House of Hope Christian Counseling',
-    lines: ['House of Hope Christian Counseling', '220 W Daughterty Street #42', 'Webb City, MO 64870'],
+    lines: ['House of Hope Christian Counseling', '220 W Daugherty St #42', 'Webb City, MO 64870'],
   },
 
   announcement: {
