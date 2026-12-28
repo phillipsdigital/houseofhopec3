@@ -9,9 +9,29 @@ import { site } from '../data/site';
       <p>Stories, prayer requests and project updates from Haiti, in your inbox.</p>
       <p><a href={site.newsletterArchiveUrl}>Read past newsletters</a></p>
     </div>
-    <a class="btn btn--solid-dark newsletter__btn" href={site.newsletterUrl}>Subscribe</a>
+    <a class="btn btn--solid-dark newsletter__btn" href={site.newsletterUrl} target="_blank" rel="noopener" data-epistle-popup>Subscribe</a>
   </div>
 </section>
+
+<script>
+  // Epistle doesn't allow its form inside an iframe, so on larger screens the
+  // sign-up opens in a small window over the site. Phones, or browsers that
+  // block the window, use the normal link in a new tab.
+  document.querySelectorAll<HTMLAnchorElement>('[data-epistle-popup]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || window.innerWidth < 768) return;
+      const w = 560;
+      const h = Math.min(860, window.screen.availHeight - 80);
+      const left = Math.round(window.screenX + (window.outerWidth - w) / 2);
+      const top = Math.round(window.screenY + (window.outerHeight - h) / 2);
+      const popup = window.open(link.href, 'epistle-signup', `popup,width=${w},height=${h},left=${left},top=${top}`);
+      if (popup) {
+        event.preventDefault();
+        popup.focus();
+      }
+    });
+  });
+</script>
 
 <style>
   .newsletter {
